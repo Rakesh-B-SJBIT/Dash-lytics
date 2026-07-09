@@ -160,7 +160,7 @@ Use `render.yaml` to install Chromium.
 **Rakesh B**
 📧 [rakesh.b10a@gmail.com](mailto:rakesh.b10a@gmail.com)
 🔗 https://linkedin.com/in/rakeshbhaskarrao/
-💻 https://github.com/Rakesh-B-Student
+💻 https://github.com/Rakesh-B-SJBIT
 
 ---
 
