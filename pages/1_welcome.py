@@ -1,5 +1,6 @@
 import streamlit as st
 from components import navbar, kpi, card_start, card_end, page_nav
+from components import init_theme, navbar, kpi, header, page_nav
 import streamlit.components.v1 as components
 from components import navbar
 
@@ -9,7 +10,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
-
+init_theme()
 navbar()
 
 # -------------------------------------------------------

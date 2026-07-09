@@ -1,6 +1,6 @@
 import streamlit as st
 from utils.cleaning import clean_data
-from components import navbar, kpi, card_start, card_end, header, page_nav
+from components import navbar, kpi, card_start, card_end, header, page_nav,show_table,init_theme
 
 st.set_page_config(
     page_title="Dashlytics — Cleaning",
@@ -8,7 +8,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
-
+init_theme()
 navbar()
 header("Data Cleaning", "Automated duplicate removal and missing value imputation")
 
@@ -85,7 +85,8 @@ st.markdown("""
 <div style="font-size:13px; font-weight:600; color:#8B949E; text-transform:uppercase;
              letter-spacing:0.08em; margin-bottom:14px;">Cleaned Dataset Preview</div>
 """, unsafe_allow_html=True)
-st.dataframe(clean_df.head(10), use_container_width=True)
+# st.dataframe(clean_df.head(10), use_container_width=True)
+show_table(clean_df.head(10))
 
 # Page navigator
 page_nav(current_step=2, next_page="pages/4_Analysis.py", next_label="Analysis →")

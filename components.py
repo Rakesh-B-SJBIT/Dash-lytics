@@ -9,12 +9,14 @@ from style import load_css
 def _inject_css():
     load_css()
 
-
+def init_theme():
+    """Load global CSS before rendering any UI."""
+    load_css()
 # ============================================================
 # NAVBAR
 # ============================================================
 def navbar():
-    _inject_css()
+    # _inject_css()
 
     # ── Inject JS directly into the page (NOT via components.html iframe)
     # This runs in the real document so it can reach the sidebar toggle button
@@ -252,3 +254,26 @@ def page_nav(current_step: int, next_page: str = None, next_label: str = None):
         with col_btn:
             if st.button(btn_label.replace("&rarr;", "→"), use_container_width=True, key=f"nav_next_{current_step}"):
                 st.switch_page(next_page)
+
+import streamlit as st
+
+def show_table(df, rows=10):
+    """Display a styled HTML table matching the Dashlytics theme."""
+    st.markdown(
+        f"""
+        <div style="
+            background:#0D1117;
+            border:1px solid #21262D;
+            border-radius:12px;
+            overflow:hidden;
+            margin-top:8px;
+        ">
+            {df.head(rows).to_html(
+                index=False,
+                classes="model-table",
+                border=0
+            )}
+        </div>
+        """,
+        unsafe_allow_html=True
+    )

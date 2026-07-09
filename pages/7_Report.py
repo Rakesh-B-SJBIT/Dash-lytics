@@ -10,8 +10,8 @@ from reportlab.platypus import *
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib import colors
 import re
-
-from components import navbar, kpi, card_start, card_end, header, page_nav
+from utils.error_handler import handle_error
+from components import navbar, kpi, card_start, card_end, header, page_nav,init_theme
 
 load_dotenv()
 st.set_page_config(
@@ -20,6 +20,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+init_theme()
 # =========================================================
 # FONTS
 # =========================================================
@@ -109,7 +110,8 @@ def generate_ai_text():
             model="deepseek/deepseek-chat-v3-0324",
             messages=[{"role": "user", "content": build_prompt()}],
             temperature=0.4,
-            max_tokens=1000
+            max_tokens=1500,
+            timeout=60
         )
 
         if response and response.choices:
@@ -118,7 +120,8 @@ def generate_ai_text():
         return "Error: Empty response from AI."
 
     except Exception as e:
-        return f"Error generating report: {str(e)}"
+        handle_error(e,"Unable to generate the AI report at the moment. Please try again later."
+        )
     
 
 # =========================================================

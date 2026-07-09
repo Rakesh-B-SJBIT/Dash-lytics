@@ -1,6 +1,6 @@
 import streamlit as st
 import plotly.express as px
-from components import navbar, kpi, card_start, card_end, header, page_nav
+from components import navbar, kpi, card_start, card_end, header, page_nav,init_theme
 
 st.set_page_config(
     page_title="Dashlytics — Dashboard",
@@ -8,6 +8,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+init_theme()
 navbar()
 header("Interactive Dashboard", "Build custom charts · Select axes and chart types freely")
 

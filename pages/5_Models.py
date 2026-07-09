@@ -3,7 +3,8 @@ import streamlit.components.v1 as components
 import pandas as pd
 from utils.modeling import run_models
 from utils.database import init_db, insert_record
-from components import navbar, kpi, card_start, card_end, header, page_nav
+from components import navbar, kpi, card_start, card_end, header, page_nav,init_theme
+from utils.error_handler import handle_error
 
 st.set_page_config(
     page_title="Dashlytics — Models",
@@ -11,7 +12,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
-
+init_theme()
 navbar()
 header("Machine Learning Models", "KNN · Decision Tree · Naive Bayes — evaluated simultaneously")
 
@@ -136,7 +137,10 @@ if run_btn:
         """, unsafe_allow_html=True)
 
     except Exception as e:
-        st.error(f"Error: {e}")
+     handle_error(
+    e,
+    "Model training failed. Please verify your dataset and try again."
+)
 
 # Page navigator
 page_nav(current_step=4, next_page="pages/6_Dashboard.py", next_label="Dashboard →")

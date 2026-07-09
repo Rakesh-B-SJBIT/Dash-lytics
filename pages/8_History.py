@@ -1,6 +1,6 @@
 import streamlit as st
 from utils.database import fetch_all
-from components import navbar, header, kpi
+from components import navbar, header, kpi,init_theme
 
 st.set_page_config(
     page_title="Dashlytics — Report",
@@ -8,6 +8,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
+init_theme()
 navbar()
 header("Analysis History", "All past model runs, sorted by most recent")
 

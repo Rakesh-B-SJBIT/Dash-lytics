@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
-from components import navbar, kpi, header, page_nav
+from components import init_theme, navbar, kpi, header, page_nav
+from components import navbar, kpi, header, page_nav, show_table
+from utils.error_handler import handle_error
 
 st.set_page_config(
     page_title="Dashlytics — Upload",
@@ -8,7 +10,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
-
+init_theme()
 navbar()
 header("Upload Dataset", "Supported format: CSV · Max recommended size: 200 MB")
 
@@ -63,14 +65,29 @@ if file:
         st.markdown("<br>", unsafe_allow_html=True)
 
         # Preview
+        # st.markdown("""
+        # <div style="font-size:13px; font-weight:600; color:#8B949E; text-transform:uppercase;
+        #              letter-spacing:0.08em; margin-bottom:14px;">Dataset Preview</div>
+        # """, unsafe_allow_html=True)
+        # # st.dataframe(df.head(10), use_container_width=True)
+        # st.table(df.head(10))
         st.markdown("""
-        <div style="font-size:13px; font-weight:600; color:#8B949E; text-transform:uppercase;
-                     letter-spacing:0.08em; margin-bottom:14px;">Dataset Preview</div>
-        """, unsafe_allow_html=True)
-        st.dataframe(df.head(10), use_container_width=True)
+            <div style="font-size:13px;
+            font-weight:600;
+            color:#8B949E;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            margin-bottom:14px;">
+            Dataset Preview
+            </div>""", unsafe_allow_html=True)
+
+        show_table(df)
 
         # Page navigator
         page_nav(current_step=1, next_page="pages/3_Cleaning.py", next_label="Data Cleaning →")
 
     except Exception as e:
-        st.error(f"Error loading file: {e}")
+        handle_error(
+        e,
+        "Unable to read the uploaded file. Please upload a valid CSV file."
+        )

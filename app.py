@@ -1,6 +1,6 @@
 import streamlit as st
 import streamlit.components.v1 as components
-from components import navbar
+from components import navbar,init_theme
 
 st.set_page_config(
     page_title="Dashlytics — Intelligent Analytics",
@@ -8,7 +8,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
-
+init_theme()
 navbar()
 
 components.html("""

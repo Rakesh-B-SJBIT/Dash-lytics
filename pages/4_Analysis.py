@@ -1,6 +1,6 @@
 import streamlit as st
 from utils.visualization import histogram_plot, heatmap_plot
-from components import navbar, kpi, card_start, card_end, header, page_nav
+from components import navbar, kpi, card_start, card_end, header, page_nav,show_table,init_theme
 
 st.set_page_config(
     page_title="Dashlytics — Analysis",
@@ -8,7 +8,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="collapsed",
 )
-
+init_theme()
 navbar()
 header("Data Analysis", "Histograms, correlation heatmaps, and descriptive statistics")
 
@@ -83,10 +83,17 @@ with right:
 # Stats table
 # -------------------------------------------------------
 st.markdown("""
-<div style="font-size:13px; font-weight:600; color:#8B949E; text-transform:uppercase;
-             letter-spacing:0.08em; margin-bottom:14px;">Descriptive Statistics</div>
+<div style="font-size:13px;
+            font-weight:600;
+            color:#8B949E;
+            text-transform:uppercase;
+            letter-spacing:0.08em;
+            margin-bottom:14px;">
+    Descriptive Statistics
+</div>
 """, unsafe_allow_html=True)
-st.dataframe(df.describe().T, use_container_width=True)
+
+show_table(df.describe().T)
 
 # Page navigator
 page_nav(current_step=3, next_page="pages/5_Models.py", next_label="Models →")
