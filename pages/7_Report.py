@@ -106,7 +106,7 @@ Model Results:
 def generate_ai_text():
     try:
         response = client.chat.completions.create(
-            model="meta-llama/llama-3-70b-instruct",
+            model="deepseek/deepseek-chat-v3-0324",
             messages=[{"role": "user", "content": build_prompt()}],
             temperature=0.4,
             max_tokens=1000
